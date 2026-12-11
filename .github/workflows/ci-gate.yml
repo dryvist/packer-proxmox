@@ -11,6 +11,9 @@ permissions:
 jobs:
   packer:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ matrix.config }}
     strategy:
       fail-fast: false
       matrix:
@@ -33,7 +36,6 @@ jobs:
 
       - name: packer init
         run: packer init .
-        working-directory: ${{ matrix.config }}
         env:
           # Plugin downloads hit the GitHub API; unauthenticated calls share the
           # runner's egress IP and get rate limited (HTTP 403).
@@ -41,13 +43,11 @@ jobs:
 
       - name: packer fmt -check
         run: packer fmt -check -diff .
-        working-directory: ${{ matrix.config }}
 
       # Only sources referenced by a `build` block are checked, so an orphaned
       # source would pass silently. Keep every source wired into a build.
       - name: packer validate
         run: packer validate .
-        working-directory: ${{ matrix.config }}
 
   gate:
     needs: [packer]
