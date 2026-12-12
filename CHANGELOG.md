@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.2](https://github.com/dryvist/packer-proxmox/compare/v1.0.1...v1.0.2) (2026-12-12)
+
+
+### Bug Fixes
+
+* **ci:** run the merge gate on every result ([#55](https://github.com/dryvist/packer-proxmox/issues/55)) ([605be3b](https://github.com/dryvist/packer-proxmox/commit/605be3bfffea701a811eb8270473fd7dbbd0093c))
+
 ## [1.0.1](https://github.com/dryvist/packer-proxmox/compare/v1.0.0...v1.0.1) (2026-10-24)
 
 
